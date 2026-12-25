@@ -67,12 +67,6 @@
 
   /* Hero */
   .hero { padding: 60px 24px 44px; }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 220px;
-    gap: 40px;
-    align-items: center;
-  }
   .eyebrow {
     font-size: 12px;
     letter-spacing: 0.16em;
@@ -110,24 +104,6 @@
     font-size: 13.5px;
   }
   .meta li::before { content: "· "; color: var(--accent); font-weight: 700; }
-
-  /* 照片占位 */
-  .photo {
-    aspect-ratio: 3 / 4;
-    border: 1.5px dashed #c2cad4;
-    border-radius: 10px;
-    background: repeating-linear-gradient(135deg, #fbfcfd, #fbfcfd 12px, #f3f6f9 12px, #f3f6f9 24px);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    color: var(--muted);
-    text-align: center;
-    font-size: 14px;
-  }
-  .photo b { color: var(--todo); font-weight: 600; }
-  .photo small { font-size: 12px; color: #8c95a1; }
 
   /* 区块 */
   section.block { padding: 34px 24px; }
@@ -429,8 +405,6 @@
     .topbar .wrap { height: auto; padding: 10px 16px; flex-wrap: wrap; }
     nav { gap: 14px; }
     .hero { padding: 38px 16px 28px; }
-    .hero-grid { grid-template-columns: 1fr; gap: 24px; }
-    .photo { max-width: 180px; }
     h1 { font-size: 32px; }
     .headline { font-size: 16px; }
     section.block { padding: 26px 16px; }
@@ -459,27 +433,22 @@
 
 <main id="top">
   <section class="hero wrap">
-    <div class="hero-grid">
-      <div>
-        <div class="eyebrow">PERSONAL HOMEPAGE</div>
-        <h1>姓名<span class="todo">待补充</span></h1>
-        <p class="headline">求职意向：Agent 开发 / 大模型应用工程</p>
-        <p class="lead">哈尔滨工业大学应用数学硕士（2028 届），具备计算机视觉算法落地经验，目前主攻 Agent 开发与大模型应用工程。</p>
-        <div class="cta">
-          <a class="btn primary" href="#langgraph-demo">查看 Agent Demo</a>
-          <a class="btn" href="#projects">项目经历</a>
-          <a class="btn" href="https://github.com/Rheumnobile233" target="_blank" rel="noopener">GitHub</a>
-        </div>
-        <ul class="meta">
+    <div>
+      <div class="eyebrow">PERSONAL HOMEPAGE</div>
+      <h1>姓名<span class="todo">待补充</span></h1>
+      <p class="headline">求职意向：Agent 开发 / 大模型应用工程</p>
+      <p class="lead">哈尔滨工业大学应用数学硕士（2028 届），具备计算机视觉算法落地经验，目前主攻 Agent 开发与大模型应用工程。</p>
+      <div class="cta">
+        <a class="btn primary" href="#langgraph-demo">查看 Agent Demo</a>
+        <a class="btn" href="#projects">项目经历</a>
+        <a class="btn" href="https://github.com/Rheumnobile233" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <ul class="meta">
       <li>2028 届硕士</li>
       <li>哈尔滨工业大学 · 应用数学</li>
       <li>意向城市：北京 / 上海 / 杭州</li>
       <li>可实习 3–6 个月</li>
-        </ul>
-      </div>
-      <div class="photo" aria-label="个人照片占位">
-        <span>照片<span class="todo">待补充</span> · 建议 3:4 竖版</span>
-      </div>
+      </ul>
     </div>
   </section>
 
@@ -499,12 +468,22 @@
         <span class="idx">01</span>
         <div class="project-title">
           <h3>牛场视觉信息处理子项目</h3>
-          <div class="project-meta">中国科学院自动化研究所 · 算法实习生（子项目负责人） · 2025.12 – 至今</div>
+          <div class="project-meta">中国科学院自动化研究所 · 算法实习生 · 2025.12 – 至今</div>
         </div>
-        <span class="status">内容待补充</span>
       </div>
       <div class="project-body">
-        <div class="placeholder-card">项目背景、方案架构、评测数据与演示整理中：<span class="todo">待补充</span></div>
+        <ul>
+          <li><strong>项目目标</strong>：面向牛舍内牛只密集堆叠、相互遮挡的场景，为每头牛建立连续的身份与行为记录。</li>
+          <li><strong>架构设计</strong>：把任务拆分为牛只检测与分割、跨帧类管理、身份重识别、行为识别与结果汇总等松耦合模块，以流水线方式串联并由统一的类管理贯穿，最终按时间、摄像头、身份聚合输出结构化结果。</li>
+          <li><strong>责任与落地</strong>：独立负责子项目从算法设计、实验验证到业务平台对接与性能调优的全过程，定位并解决真实运行中的显存与耗时问题。</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">PyTorch</span>
+          <span class="tag">计算机视觉</span>
+          <span class="tag">多目标跟踪</span>
+          <span class="tag">重识别</span>
+        </div>
       </div>
     </article>
 
@@ -660,7 +639,7 @@
 </main>
 
 <footer>
-  © 2026 姓名<span class="todo">待补充</span> · Built with GitHub Pages · <a href="https://github.com/Rheumnobile233" target="_blank" rel="noopener">GitHub</a>
+  © 2026 · <a href="https://github.com/Rheumnobile233" target="_blank" rel="noopener">GitHub</a>
 </footer>
 
 <script>
